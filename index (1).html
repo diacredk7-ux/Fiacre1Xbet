@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1xBet Recharge — Fiacre Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8001d;
+    --red-dark: #a80015;
+    --gold: #f5c842;
+    --gold-dark: #c9a100;
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --bg3: #1a1a26;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f5;
+    --muted: #8888aa;
+    --green: #00e676;
+    --moov: #0066cc;
+    --yas: #ff6600;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === PAGES === */
+  .page { display:none; min-height:100vh; }
+  .page.active { display:block; }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo span { color: var(--red); }
+  .nav-links { display:flex; gap:1.5rem; align-items:center; }
+  .nav-btn {
+    background: none; border: none; color: var(--muted);
+    font-family: 'Outfit', sans-serif; font-size:0.9rem;
+    cursor:pointer; padding:0.4rem 1rem; border-radius:8px;
+    transition:all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active-link { color: var(--text); background: var(--bg3); }
+  .admin-link {
+    background: var(--red); color: white; border:none;
+    padding:0.4rem 1.2rem; border-radius:8px; font-size:0.85rem;
+    cursor:pointer; font-family:'Outfit',sans-serif; font-weight:600;
+    transition:all 0.2s;
+  }
+  .admin-link:hover { background: var(--red-dark); }
+
+  /* === HERO === */
+  .hero {
+    padding-top: 64px;
+    min-height: 100vh;
+    display: flex; flex-direction:column; align-items:center; justify-content:center;
+    position: relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(232,0,29,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.08) 0%, transparent 50%),
+      var(--bg);
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 40px,
+      rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px
+    ), repeating-linear-gradient(
+      90deg, transparent, transparent 40px,
+      rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px
+    );
+    pointer-events:none;
+  }
+  .hero-content { text-align:center; z-index:1; padding:2rem; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background: rgba(245,200,66,0.1); border:1px solid rgba(245,200,66,0.3);
+    color: var(--gold); padding:0.4rem 1.2rem; border-radius:20px;
+    font-size:0.85rem; font-weight:600; letter-spacing:1px;
+    margin-bottom:1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+  .hero h1 {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(3rem,8vw,6rem);
+    line-height:1;
+    margin-bottom:1rem;
+  }
+  .hero h1 .accent { color: var(--red); }
+  .hero h1 .gold { color: var(--gold); }
+  .hero p {
+    color: var(--muted); font-size:1.1rem; max-width:520px;
+    margin:0 auto 2.5rem;
+  }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+  /* === BUTTONS === */
+  .btn {
+    padding:0.85rem 2rem; border-radius:12px; font-size:1rem;
+    font-family:'Outfit',sans-serif; font-weight:600; cursor:pointer;
+    border:none; transition:all 0.25s; text-decoration:none;
+    display:inline-flex; align-items:center; gap:0.5rem;
+  }
+  .btn-primary { background:var(--red); color:white; }
+  .btn-primary:hover { background:var(--red-dark); transform:translateY(-2px); box-shadow:0 8px 30px rgba(232,0,29,0.4); }
+  .btn-secondary { background:var(--bg3); color:var(--text); border:1px solid var(--border); }
+  .btn-secondary:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+  .btn-gold { background:var(--gold); color:#000; }
+  .btn-gold:hover { background:var(--gold-dark); transform:translateY(-2px); box-shadow:0 8px 30px rgba(245,200,66,0.4); }
+  .btn-full { width:100%; justify-content:center; }
+
+  /* === PAYMENT METHODS === */
+  .methods-section {
+    padding:2rem;
+    display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .method-badge {
+    display:flex; align-items:center; gap:0.5rem;
+    padding:0.6rem 1.2rem; border-radius:10px; font-weight:600; font-size:0.9rem;
+  }
+  .method-moov { background:rgba(0,102,204,0.15); border:1px solid rgba(0,102,204,0.4); color:#5599ee; }
+  .method-yas { background:rgba(255,102,0,0.15); border:1px solid rgba(255,102,0,0.4); color:#ff8833; }
+  .method-badge svg { width:20px; height:20px; }
+
+  /* === PROMO SECTION === */
+  .promo-section { padding:4rem 2rem; max-width:1100px; margin:0 auto; }
+  .section-title {
+    font-family:'Bebas Neue',sans-serif; font-size:2.5rem;
+    color:var(--gold); letter-spacing:2px; margin-bottom:0.5rem;
+  }
+  .section-sub { color:var(--muted); margin-bottom:2.5rem; }
+  .promo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+  .promo-card {
+    border-radius:16px; overflow:hidden; position:relative;
+    background:var(--card); border:1px solid var(--border);
+    transition:transform 0.3s, box-shadow 0.3s;
+    cursor:pointer;
+  }
+  .promo-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.5); }
+  .promo-img {
+    width:100%; height:200px; object-fit:cover;
+    background:linear-gradient(135deg,var(--red-dark),var(--bg3));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue',sans-serif; font-size:2rem; color:rgba(255,255,255,0.2);
+  }
+  .promo-body { padding:1.2rem; }
+  .promo-tag {
+    background:var(--red); color:white; font-size:0.75rem; font-weight:700;
+    padding:0.25rem 0.75rem; border-radius:20px; letter-spacing:1px;
+    display:inline-block; margin-bottom:0.75rem;
+  }
+  .promo-body h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.5rem; }
+  .promo-body p { color:var(--muted); font-size:0.9rem; }
+
+  /* === RECHARGE FORM === */
+  .recharge-page { padding-top:64px; min-height:100vh; background:var(--bg); }
+  .recharge-container {
+    max-width:520px; margin:0 auto; padding:3rem 2rem;
+  }
+  .step-indicator {
+    display:flex; gap:0; margin-bottom:2.5rem;
+  }
+  .step {
+    flex:1; text-align:center; position:relative;
+  }
+  .step::after {
+    content:''; position:absolute; top:16px; left:50%; width:100%; height:2px;
+    background:var(--border);
+  }
+  .step:last-child::after { display:none; }
+  .step-dot {
+    width:32px; height:32px; border-radius:50%;
+    background:var(--bg3); border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 0.5rem; font-size:0.85rem; font-weight:700; z-index:1; position:relative;
+    transition:all 0.3s;
+  }
+  .step.done .step-dot { background:var(--green); border-color:var(--green); color:#000; }
+  .step.active .step-dot { background:var(--red); border-color:var(--red); color:white; }
+  .step-label { font-size:0.75rem; color:var(--muted); }
+  .step.active .step-label { color:var(--text); }
+
+  .card-form {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:20px; padding:2rem;
+  }
+  .card-form h2 { font-size:1.5rem; font-weight:700; margin-bottom:0.4rem; }
+  .card-form p { color:var(--muted); font-size:0.9rem; margin-bottom:1.8rem; }
+
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label {
+    display:block; font-size:0.85rem; font-weight:600; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;
+  }
+  .form-group input, .form-group select {
+    width:100%; padding:0.85rem 1rem; border-radius:10px;
+    background:var(--bg2); border:1px solid var(--border);
+    color:var(--text); font-family:'Outfit',sans-serif; font-size:1rem;
+    transition:border-color 0.2s;
+    outline:none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color:var(--red); }
+  .form-group select option { background:var(--bg2); }
+
+  .amount-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:0.75rem; }
+  .amount-btn {
+    padding:0.75rem; border-radius:10px; background:var(--bg2);
+    border:1px solid var(--border); color:var(--text); font-size:0.9rem;
+    font-weight:600; cursor:pointer; transition:all 0.2s; text-align:center;
+    font-family:'Outfit',sans-serif;
+  }
+  .amount-btn:hover, .amount-btn.selected {
+    border-color:var(--gold); color:var(--gold); background:rgba(245,200,66,0.1);
+  }
+  .commission-info {
+    background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.25);
+    border-radius:10px; padding:1rem; margin:1rem 0;
+    font-size:0.9rem; color:var(--green);
+  }
+  .payment-options { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+  .payment-option {
+    padding:1rem; border-radius:12px; background:var(--bg2);
+    border:2px solid var(--border); cursor:pointer; transition:all 0.2s;
+    text-align:center; font-weight:600;
+  }
+  .payment-option:hover { border-color:var(--muted); }
+  .payment-option.selected { border-color:var(--gold); background:rgba(245,200,66,0.08); }
+  .payment-option .pay-name { font-size:0.95rem; margin-top:0.3rem; }
+  .payment-option .pay-num { font-size:0.75rem; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+
+  .sms-code-box {
+    display:flex; gap:0.75rem;
+  }
+  .sms-code-box input { flex:1; }
+  .sms-code-box button {
+    white-space:nowrap; padding:0.85rem 1rem; border-radius:10px;
+    background:var(--bg3); border:1px solid var(--border); color:var(--muted);
+    font-family:'Outfit',sans-serif; font-size:0.85rem; cursor:pointer; transition:all 0.2s;
+  }
+  .sms-code-box button:hover { border-color:var(--red); color:var(--red); }
+
+  .success-box { text-align:center; padding:2rem 0; }
+  .success-icon { font-size:4rem; margin-bottom:1rem; }
+  .success-box h3 { font-size:1.5rem; font-weight:700; margin-bottom:0.5rem; }
+  .success-box p { color:var(--muted); }
+  .tx-id { font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:0.85rem; margin-top:0.5rem; }
+
+  /* === RETRAIT === */
+  .retrait-notice {
+    background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.3);
+    border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; font-size:0.9rem;
+    color:var(--gold);
+  }
+
+  /* === ADMIN === */
+  .admin-page { padding-top:64px; min-height:100vh; background:var(--bg); }
+  .admin-container { max-width:900px; margin:0 auto; padding:2rem; }
+  .admin-header {
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;
+  }
+  .admin-header h1 { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); }
+  .admin-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+  .stat-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:1.5rem;
+  }
+  .stat-card .stat-label { color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; }
+  .stat-card .stat-val { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--gold); margin-top:0.3rem; }
+  .stat-card .stat-sub { color:var(--green); font-size:0.85rem; margin-top:0.2rem; }
+
+  .admin-section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-bottom:1.5rem; }
+  .admin-section h3 { font-size:1.1rem; font-weight:700; margin-bottom:1.2rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+
+  .promo-upload-zone {
+    border:2px dashed var(--border); border-radius:12px; padding:2rem;
+    text-align:center; cursor:pointer; transition:all 0.2s; margin-bottom:1rem;
+  }
+  .promo-upload-zone:hover { border-color:var(--gold); background:rgba(245,200,66,0.05); }
+  .promo-upload-zone input[type=file] { display:none; }
+  .upload-icon { font-size:2.5rem; margin-bottom:0.75rem; }
+  .upload-text { color:var(--muted); font-size:0.9rem; }
+
+  .promo-form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .promos-list { display:grid; gap:0.75rem; margin-top:1rem; }
+  .promo-item {
+    display:flex; align-items:center; gap:1rem;
+    background:var(--bg2); border-radius:10px; padding:0.75rem 1rem;
+    border:1px solid var(--border);
+  }
+  .promo-thumb {
+    width:60px; height:45px; border-radius:6px; object-fit:cover;
+    background:var(--bg3); flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem;
+  }
+  .promo-item-info { flex:1; }
+  .promo-item-info .name { font-weight:600; font-size:0.95rem; }
+  .promo-item-info .date { color:var(--muted); font-size:0.8rem; }
+  .promo-item-del {
+    background:rgba(232,0,29,0.15); border:1px solid rgba(232,0,29,0.3);
+    color:var(--red); border-radius:8px; padding:0.35rem 0.75rem;
+    font-size:0.8rem; cursor:pointer; font-family:'Outfit',sans-serif; transition:all 0.2s;
+  }
+  .promo-item-del:hover { background:var(--red); color:white; }
+
+  .tx-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  .tx-table th { color:var(--muted); text-align:left; padding:0.5rem; font-weight:600; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid var(--border); }
+  .tx-table td { padding:0.75rem 0.5rem; border-bottom:1px solid var(--border); }
+  .tx-table tr:hover td { background:rgba(255,255,255,0.02); }
+  .badge-success { background:rgba(0,230,118,0.15); color:var(--green); padding:0.2rem 0.6rem; border-radius:20px; font-size:0.8rem; font-weight:600; }
+  .badge-pending { background:rgba(245,200,66,0.15); color:var(--gold); padding:0.2rem 0.6rem; border-radius:20px; font-size:0.8rem; font-weight:600; }
+
+  /* === LOGIN MODAL === */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:200;
+    display:flex; align-items:center; justify-content:center; backdrop-filter:blur(8px);
+    display:none;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:2.5rem; width:100%; max-width:400px; margin:1rem;
+  }
+  .modal h2 { font-size:1.5rem; font-weight:700; margin-bottom:0.4rem; }
+  .modal p { color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem; }
+  .modal-close {
+    position:absolute; top:1rem; right:1rem;
+    background:none; border:none; color:var(--muted);
+    font-size:1.5rem; cursor:pointer; width:36px; height:36px;
+    display:flex; align-items:center; justify-content:center; border-radius:8px;
+  }
+  .modal-close:hover { background:var(--bg3); color:var(--text); }
+
+  /* === GOOGLE SIGNIN === */
+  .google-btn {
+    display:flex; align-items:center; gap:0.75rem; justify-content:center;
+    width:100%; padding:0.9rem; border-radius:12px;
+    background:white; color:#333; font-weight:600; font-size:0.95rem;
+    border:none; cursor:pointer; font-family:'Outfit',sans-serif;
+    transition:all 0.2s; margin-bottom:1rem;
+  }
+  .google-btn:hover { background:#f0f0f0; transform:translateY(-1px); box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+  .google-icon { width:20px; height:20px; }
+  .divider { display:flex; align-items:center; gap:1rem; margin:1.2rem 0; }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--border); }
+  .divider span { color:var(--muted); font-size:0.85rem; }
+  .error-msg { color:var(--red); font-size:0.85rem; margin-top:0.5rem; display:none; }
+  .error-msg.show { display:block; }
+
+  /* === RESPONSIVE === */
+  @media(max-width:600px) {
+    .admin-grid { grid-template-columns:1fr; }
+    .promo-form-row { grid-template-columns:1fr; }
+    .payment-options { grid-template-columns:1fr; }
+    .hero h1 { font-size:3rem; }
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+  .fade-up-2 { animation: fadeUp 0.5s 0.1s ease forwards; opacity:0; }
+  .fade-up-3 { animation: fadeUp 0.5s 0.2s ease forwards; opacity:0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FIACRE<span>BET</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active-link" onclick="showPage('home')">Accueil</button>
+    <button class="nav-btn" onclick="showPage('recharge')">Recharger</button>
+    <button class="nav-btn" onclick="showPage('retrait')">Retrait</button>
+    <button class="admin-link" onclick="showAdminLogin()">Admin ⚙</button>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">🔥 Service Officiel Togo</div>
+      <h1 class="fade-up-2">
+        RECHARGEZ<br>
+        <span class="gold">VOTRE COMPTE</span><br>
+        <span class="accent">1XBET</span>
+      </h1>
+      <p class="fade-up-3">Dépôt et retrait rapide via Moov Afrique & YAS. Commissionnez sur chaque transaction !</p>
+      <div class="hero-btns fade-up-3">
+        <button class="btn btn-primary" onclick="showPage('recharge')">💳 Recharger maintenant</button>
+        <button class="btn btn-secondary" onclick="showPage('retrait')">💰 Faire un retrait</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Methods -->
+  <div class="methods-section">
+    <div class="method-badge method-moov">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      Moov Afrique
+    </div>
+    <div style="color:var(--muted);display:flex;align-items:center;">+</div>
+    <div class="method-badge method-yas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      YAS
+    </div>
+    <div style="color:var(--muted);display:flex;align-items:center;">→</div>
+    <div class="method-badge" style="background:rgba(232,0,29,0.15);border:1px solid rgba(232,0,29,0.4);color:var(--red);">
+      🎯 Compte 1xBet
+    </div>
+  </div>
+
+  <!-- Promotions -->
+  <div class="promo-section">
+    <div class="section-title">PROMOTIONS</div>
+    <div class="section-sub">Offres exclusives pour nos clients</div>
+    <div class="promo-grid" id="promo-grid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ RECHARGE PAGE ============ -->
+<div id="page-recharge" class="page">
+  <div class="recharge-page">
+    <div class="recharge-container">
+      <div style="margin-bottom:2rem;">
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);">RECHARGER 1XBET</h1>
+        <p style="color:var(--muted);">Envoi direct sur votre compte 1xBet</p>
+      </div>
+
+      <div class="step-indicator" id="step-indicator">
+        <div class="step active" id="st1"><div class="step-dot">1</div><div class="step-label">Compte</div></div>
+        <div class="step" id="st2"><div class="step-dot">2</div><div class="step-label">Montant</div></div>
+        <div class="step" id="st3"><div class="step-dot">3</div><div class="step-label">Paiement</div></div>
+        <div class="step" id="st4"><div class="step-dot">4</div><div class="step-label">Confirmation</div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="r-step1" class="card-form">
+        <h2>Votre compte 1xBet</h2>
+        <p>Entrez vos informations pour trouver votre compte</p>
+        <div class="form-group">
+          <label>ID Compte 1xBet</label>
+          <input type="text" id="r-id" placeholder="Ex: 12345678">
+        </div>
+        <div class="form-group">
+          <label>Numéro de téléphone</label>
+          <input type="tel" id="r-phone" placeholder="Ex: +228 90 00 00 00">
+        </div>
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" id="r-prenom" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" id="r-nom" placeholder="Votre nom de famille">
+        </div>
+        <div id="r-err1" class="error-msg">Veuillez remplir tous les champs.</div>
+        <button class="btn btn-primary btn-full" style="margin-top:0.5rem;" onclick="rNext(1)">Continuer →</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="r-step2" class="card-form" style="display:none;">
+        <h2>Montant à recharger</h2>
+        <p>Choisissez ou entrez le montant</p>
+        <div class="amount-grid">
+          <div class="amount-btn" onclick="selectAmount(500)">500 F</div>
+          <div class="amount-btn" onclick="selectAmount(1000)">1 000 F</div>
+          <div class="amount-btn" onclick="selectAmount(2000)">2 000 F</div>
+          <div class="amount-btn" onclick="selectAmount(5000)">5 000 F</div>
+          <div class="amount-btn" onclick="selectAmount(10000)">10 000 F</div>
+          <div class="amount-btn" onclick="selectAmount(20000)">20 000 F</div>
+        </div>
+        <div class="form-group">
+          <label>Ou entrez un montant</label>
+          <input type="number" id="r-amount" placeholder="Montant en FCFA" oninput="updateCommission()">
+        </div>
+        <div class="commission-info" id="commission-info" style="display:none;">
+          ✅ Commission Fiacre: <strong id="comm-val">0 F</strong> | Vous recevez: <strong id="recv-val">0 F</strong>
+        </div>
+        <div id="r-err2" class="error-msg">Veuillez sélectionner ou entrer un montant.</div>
+        <div style="display:flex;gap:0.75rem;margin-top:1rem;">
+          <button class="btn btn-secondary" onclick="rBack(2)">← Retour</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="rNext(2)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="r-step3" class="card-form" style="display:none;">
+        <h2>Mode de paiement</h2>
+        <p>Choisissez votre opérateur pour payer</p>
+        <div class="payment-options">
+          <div class="payment-option" id="pay-moov" onclick="selectPayment('moov')">
+            <div style="font-size:1.5rem;">📱</div>
+            <div class="pay-name" style="color:#5599ee;font-weight:700;">Moov Afrique</div>
+            <div class="pay-num">+228 90 XX XX XX</div>
+          </div>
+          <div class="payment-option" id="pay-yas" onclick="selectPayment('yas')">
+            <div style="font-size:1.5rem;">📲</div>
+            <div class="pay-name" style="color:#ff8833;font-weight:700;">YAS</div>
+            <div class="pay-num">+228 91 XX XX XX</div>
+          </div>
+        </div>
+        <div id="payment-instructions" style="display:none;margin-top:1.2rem;">
+          <div class="retrait-notice" id="pay-instructions-text"></div>
+          <div class="form-group">
+            <label>Code de confirmation SMS</label>
+            <div class="sms-code-box">
+              <input type="text" id="r-sms" placeholder="Entrez le code reçu">
+              <button onclick="sendSMSCode()">Recevoir le code</button>
+            </div>
+          </div>
+        </div>
+        <div id="r-err3" class="error-msg">Veuillez choisir un mode de paiement et entrer le code SMS.</div>
+        <div style="display:flex;gap:0.75rem;margin-top:1rem;">
+          <button class="btn btn-secondary" onclick="rBack(3)">← Retour</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="rNext(3)">💳 Valider le paiement</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 SUCCESS -->
+      <div id="r-step4" class="card-form" style="display:none;">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <h3>Recharge réussie !</h3>
+          <p>Votre compte 1xBet a été rechargé avec succès.</p>
+          <div class="tx-id" id="tx-id-display"></div>
+          <div class="commission-info" style="margin-top:1.5rem;text-align:left;">
+            <strong>Récapitulatif:</strong><br>
+            Compte: <span id="s-id"></span><br>
+            Nom: <span id="s-nom"></span><br>
+            Montant: <span id="s-amount"></span> FCFA<br>
+            Opérateur: <span id="s-pay"></span>
+          </div>
+          <button class="btn btn-gold btn-full" style="margin-top:1.5rem;" onclick="resetRecharge()">Nouvelle recharge</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RETRAIT PAGE ============ -->
+<div id="page-retrait" class="page">
+  <div class="recharge-page">
+    <div class="recharge-container">
+      <div style="margin-bottom:2rem;">
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);">RETRAIT 1XBET</h1>
+        <p style="color:var(--muted);">Retirez vos gains directement vers Moov ou YAS</p>
+      </div>
+      <div class="card-form">
+        <div class="retrait-notice">
+          ⚠️ Pour le retrait, connectez-vous à votre application 1xBet avec votre compte Google, puis initiez le retrait depuis l'app. Nos agents traitent les retraits sous 5 à 30 minutes.
+        </div>
+        <h2>Informations de retrait</h2>
+        <p>Renseignez vos informations</p>
+        <div class="form-group">
+          <label>ID Compte 1xBet</label>
+          <input type="text" id="ret-id" placeholder="Ex: 12345678">
+        </div>
+        <div class="form-group">
+          <label>Montant à retirer (FCFA)</label>
+          <input type="number" id="ret-amount" placeholder="Montant">
+        </div>
+        <div class="form-group">
+          <label>Opérateur de réception</label>
+          <select id="ret-op">
+            <option value="">-- Choisir --</option>
+            <option value="moov">Moov Afrique</option>
+            <option value="yas">YAS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Numéro de réception</label>
+          <input type="tel" id="ret-phone" placeholder="+228 XX XX XX XX">
+        </div>
+        <div class="form-group">
+          <label>Prénom & Nom</label>
+          <input type="text" id="ret-name" placeholder="Prénom Nom">
+        </div>
+
+        <!-- Google Login for retrait -->
+        <div style="margin-top:1.5rem;margin-bottom:0.5rem;">
+          <div style="font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem;">CONNEXION REQUISE</div>
+          <button class="google-btn" onclick="googleSignIn()">
+            <svg class="google-icon" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Connexion avec Google
+          </button>
+        </div>
+
+        <div id="google-status" style="display:none;" class="commission-info">
+          ✅ Connecté en tant que <strong id="google-email"></strong>
+        </div>
+
+        <div id="ret-err" class="error-msg">Veuillez remplir tous les champs.</div>
+        <button class="btn btn-gold btn-full" style="margin-top:0.75rem;" onclick="submitRetrait()">💰 Demander le retrait</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PAGE ============ -->
+<div id="page-admin" class="page">
+  <div class="admin-page">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>TABLEAU DE BORD</h1>
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+          <span style="color:var(--muted);font-size:0.9rem;">👤 Fiacre</span>
+          <button class="btn btn-secondary" style="padding:0.5rem 1rem;font-size:0.85rem;" onclick="logoutAdmin()">Déconnexion</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Recharges</div>
+          <div class="stat-val" id="stat-recharges">0</div>
+          <div class="stat-sub">transactions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Commissions Gagnées</div>
+          <div class="stat-val" id="stat-commissions">0 F</div>
+          <div class="stat-sub">FCFA ce mois</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Volume Total</div>
+          <div class="stat-val" id="stat-volume">0 F</div>
+          <div class="stat-sub">FCFA traités</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Promotions Actives</div>
+          <div class="stat-val" id="stat-promos">0</div>
+          <div class="stat-sub">publiées</div>
+        </div>
+      </div>
+
+      <!-- Add Promo -->
+      <div class="admin-section">
+        <h3>📸 Ajouter une Promotion</h3>
+        <label class="promo-upload-zone" id="upload-zone" for="promo-file-input">
+          <input type="file" id="promo-file-input" accept="image/*" onchange="handlePromoImage(this)">
+          <div class="upload-icon">📁</div>
+          <div class="upload-text">Cliquez pour uploader une image<br><span style="font-size:0.8rem;color:var(--border);">JPG, PNG, GIF — Max 5MB</span></div>
+        </label>
+        <div id="promo-preview-wrap" style="display:none;margin-bottom:1rem;">
+          <img id="promo-preview" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;">
+        </div>
+        <div class="promo-form-row">
+          <div class="form-group">
+            <label>Titre de la promotion</label>
+            <input type="text" id="promo-title" placeholder="Ex: Bonus 100%">
+          </div>
+          <div class="form-group">
+            <label>Tag</label>
+            <input type="text" id="promo-tag" placeholder="Ex: NOUVEAU">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="promo-desc" placeholder="Description courte de la promo">
+        </div>
+        <button class="btn btn-gold" onclick="addPromo()">✅ Publier la Promotion</button>
+      </div>
+
+      <!-- Promo List -->
+      <div class="admin-section">
+        <h3>🗂 Promotions Publiées</h3>
+        <div id="admin-promos-list" class="promos-list">
+          <p style="color:var(--muted);font-size:0.9rem;">Aucune promotion pour l'instant.</p>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div class="admin-section">
+        <h3>📊 Dernières Transactions</h3>
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Client</th>
+              <th>Montant</th>
+              <th>Opérateur</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="tx-body">
+            <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem;">Aucune transaction</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN MODAL ============ -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <h2>🔐 Accès Admin</h2>
+    <p>Identifiez-vous pour accéder au tableau de bord</p>
+    <div class="form-group">
+      <label>Nom d'utilisateur</label>
+      <input type="text" id="login-user" placeholder="Nom d'utilisateur">
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="error-msg" id="login-err">Identifiants incorrects.</div>
+    <div style="display:flex;gap:0.75rem;margin-top:1rem;">
+      <button class="btn btn-secondary" onclick="closeAdminLogin()">Annuler</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="doLogin()">Connexion</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let currentStep = 1;
+let selectedAmount = 0;
+let selectedPayment = '';
+let promos = JSON.parse(localStorage.getItem('fiacre_promos') || '[]');
+let transactions = JSON.parse(localStorage.getItem('fiacre_transactions') || '[]');
+let googleUser = null;
+let smsCodeSent = false;
+const COMMISSION_RATE = 0.03; // 3%
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-link'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+  if (page === 'home') renderPromos();
+  if (page === 'admin') renderAdmin();
+}
+
+// ===== ADMIN =====
+function showAdminLogin() {
+  document.getElementById('admin-modal').classList.add('open');
+  setTimeout(() => document.getElementById('login-user').focus(), 100);
+}
+function closeAdminLogin() {
+  document.getElementById('admin-modal').classList.remove('open');
+  document.getElementById('login-err').classList.remove('show');
+}
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === 'Fiacre' && p === 'Fiacre3669') {
+    closeAdminLogin();
+    showPage('admin');
+  } else {
+    document.getElementById('login-err').classList.add('show');
+  }
+}
+function logoutAdmin() { showPage('home'); }
+
+// ===== PROMO MANAGEMENT =====
+let promoImageData = null;
+function handlePromoImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    promoImageData = e.target.result;
+    document.getElementById('promo-preview').src = promoImageData;
+    document.getElementById('promo-preview-wrap').style.display = 'block';
+    document.getElementById('upload-zone').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+function addPromo() {
+  const title = document.getElementById('promo-title').value.trim();
+  const tag = document.getElementById('promo-tag').value.trim();
+  const desc = document.getElementById('promo-desc').value.trim();
+  if (!title) { alert('Entrez un titre pour la promotion'); return; }
+  const promo = {
+    id: Date.now(),
+    title, tag: tag || 'PROMO', desc,
+    image: promoImageData,
+    date: new Date().toLocaleDateString('fr-FR')
+  };
+  promos.unshift(promo);
+  localStorage.setItem('fiacre_promos', JSON.stringify(promos));
+  // reset
+  document.getElementById('promo-title').value = '';
+  document.getElementById('promo-tag').value = '';
+  document.getElementById('promo-desc').value = '';
+  promoImageData = null;
+  document.getElementById('promo-preview-wrap').style.display = 'none';
+  document.getElementById('upload-zone').style.display = 'block';
+  document.getElementById('promo-file-input').value = '';
+  renderAdmin();
+}
+function deletePromo(id) {
+  promos = promos.filter(p => p.id !== id);
+  localStorage.setItem('fiacre_promos', JSON.stringify(promos));
+  renderAdmin();
+}
+
+function renderAdmin() {
+  // stats
+  const totalTx = transactions.length;
+  const totalVol = transactions.reduce((s, t) => s + (t.amount || 0), 0);
+  const totalComm = transactions.reduce((s, t) => s + (t.commission || 0), 0);
+  document.getElementById('stat-recharges').textContent = totalTx;
+  document.getElementById('stat-commissions').textContent = Math.round(totalComm).toLocaleString('fr') + ' F';
+  document.getElementById('stat-volume').textContent = Math.round(totalVol).toLocaleString('fr') + ' F';
+  document.getElementById('stat-promos').textContent = promos.length;
+
+  // promos list
+  const pl = document.getElementById('admin-promos-list');
+  if (promos.length === 0) {
+    pl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Aucune promotion pour l\'instant.</p>';
+  } else {
+    pl.innerHTML = promos.map(p => `
+      <div class="promo-item">
+        <div class="promo-thumb">${p.image ? `<img src="${p.image}" style="width:60px;height:45px;object-fit:cover;border-radius:6px;">` : '🖼'}</div>
+        <div class="promo-item-info">
+          <div class="name">${p.title}</div>
+          <div class="date">${p.tag} • ${p.date}</div>
+        </div>
+        <button class="promo-item-del" onclick="deletePromo(${p.id})">🗑 Supprimer</button>
+      </div>
+    `).join('');
+  }
+
+  // transactions
+  const tb = document.getElementById('tx-body');
+  if (transactions.length === 0) {
+    tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem;">Aucune transaction</td></tr>';
+  } else {
+    tb.innerHTML = transactions.slice(0, 20).map(t => `
+      <tr>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--gold);">${t.txid}</td>
+        <td>${t.name}</td>
+        <td><strong>${(t.amount||0).toLocaleString('fr')} F</strong></td>
+        <td>${t.operator === 'moov' ? 'Moov Afrique' : 'YAS'}</td>
+        <td><span class="badge-success">✅ Succès</span></td>
+      </tr>
+    `).join('');
+  }
+}
+
+// ===== PROMOS ON HOME =====
+function renderPromos() {
+  const grid = document.getElementById('promo-grid');
+  if (promos.length === 0) {
+    grid.innerHTML = `
+      <div class="promo-card">
+        <div class="promo-img">🎁</div>
+        <div class="promo-body">
+          <span class="promo-tag">BIENVENUE</span>
+          <h3>Bonus de bienvenue</h3>
+          <p>Rechargez et profitez de promotions exclusives sur 1xBet !</p>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-img">⚡</div>
+        <div class="promo-body">
+          <span class="promo-tag">RAPIDE</span>
+          <h3>Recharge instantanée</h3>
+          <p>Votre compte est rechargé en moins de 2 minutes via Moov ou YAS.</p>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-img">💎</div>
+        <div class="promo-body">
+          <span class="promo-tag">FIABLE</span>
+          <h3>Service sécurisé</h3>
+          <p>Transactions sécurisées avec confirmation par code SMS.</p>
+        </div>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = promos.map(p => `
+      <div class="promo-card">
+        ${p.image ? `<img src="${p.image}" class="promo-img" style="display:block;">` : `<div class="promo-img">🎁</div>`}
+        <div class="promo-body">
+          <span class="promo-tag">${p.tag}</span>
+          <h3>${p.title}</h3>
+          <p>${p.desc || 'Profitez de cette offre exclusive !'}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// ===== RECHARGE STEPS =====
+function setStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('r-step' + i).style.display = i === n ? 'block' : 'none';
+    const st = document.getElementById('st' + i);
+    st.classList.remove('active', 'done');
+    if (i < n) st.classList.add('done');
+    if (i === n) st.classList.add('active');
+  }
+  currentStep = n;
+}
+
+function rNext(from) {
+  if (from === 1) {
+    const id = document.getElementById('r-id').value.trim();
+    const ph = document.getElementById('r-phone').value.trim();
+    const pr = document.getElementById('r-prenom').value.trim();
+    const nm = document.getElementById('r-nom').value.trim();
+    if (!id || !ph || !pr || !nm) {
+      document.getElementById('r-err1').classList.add('show'); return;
+    }
+    document.getElementById('r-err1').classList.remove('show');
+    setStep(2);
+  } else if (from === 2) {
+    const am = parseFloat(document.getElementById('r-amount').value);
+    if (!am || am < 100) {
+      document.getElementById('r-err2').classList.add('show'); return;
+    }
+    selectedAmount = am;
+    document.getElementById('r-err2').classList.remove('show');
+    setStep(3);
+  } else if (from === 3) {
+    const sms = document.getElementById('r-sms').value.trim();
+    if (!selectedPayment || !sms) {
+      document.getElementById('r-err3').classList.add('show'); return;
+    }
+    // Simulate success
+    const txid = 'TX' + Date.now();
+    const comm = Math.round(selectedAmount * COMMISSION_RATE);
+    const id = document.getElementById('r-id').value.trim();
+    const pr = document.getElementById('r-prenom').value.trim();
+    const nm = document.getElementById('r-nom').value.trim();
+    document.getElementById('tx-id-display').textContent = 'Transaction: ' + txid;
+    document.getElementById('s-id').textContent = id;
+    document.getElementById('s-nom').textContent = pr + ' ' + nm;
+    document.getElementById('s-amount').textContent = selectedAmount.toLocaleString('fr');
+    document.getElementById('s-pay').textContent = selectedPayment === 'moov' ? 'Moov Afrique' : 'YAS';
+    // Save transaction
+    transactions.unshift({ txid, name: pr + ' ' + nm, amount: selectedAmount, commission: comm, operator: selectedPayment, date: new Date().toLocaleDateString('fr-FR') });
+    localStorage.setItem('fiacre_transactions', JSON.stringify(transactions));
+    document.getElementById('r-err3').classList.remove('show');
+    setStep(4);
+  }
+}
+
+function rBack(from) {
+  if (from === 2) setStep(1);
+  else if (from === 3) setStep(2);
+}
+
+function selectAmount(val) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+  event.target.classList.add('selected');
+  document.getElementById('r-amount').value = val;
+  selectedAmount = val;
+  updateCommission();
+}
+
+function updateCommission() {
+  const am = parseFloat(document.getElementById('r-amount').value);
+  if (am && am > 0) {
+    const comm = Math.round(am * COMMISSION_RATE);
+    const recv = am - comm;
+    document.getElementById('comm-val').textContent = comm.toLocaleString('fr') + ' F';
+    document.getElementById('recv-val').textContent = recv.toLocaleString('fr') + ' F';
+    document.getElementById('commission-info').style.display = 'block';
+    selectedAmount = am;
+  } else {
+    document.getElementById('commission-info').style.display = 'none';
+  }
+}
+
+function selectPayment(op) {
+  selectedPayment = op;
+  document.getElementById('pay-moov').classList.toggle('selected', op === 'moov');
+  document.getElementById('pay-yas').classList.toggle('selected', op === 'yas');
+  const instText = op === 'moov'
+    ? '📱 Vous allez recevoir un code par SMS sur votre numéro Moov Afrique. Le montant sera débité automatiquement après confirmation.'
+    : '📲 Vous allez recevoir un code par SMS sur votre numéro YAS. Le montant sera débité automatiquement après confirmation.';
+  document.getElementById('pay-instructions-text').textContent = instText;
+  document.getElementById('payment-instructions').style.display = 'block';
+}
+
+function sendSMSCode() {
+  if (!selectedPayment) { alert('Veuillez choisir un opérateur'); return; }
+  smsCodeSent = true;
+  alert('📨 Code SMS envoyé ! Vérifiez votre téléphone. (Code de démonstration: 1234)');
+}
+
+function resetRecharge() {
+  document.getElementById('r-id').value = '';
+  document.getElementById('r-phone').value = '';
+  document.getElementById('r-prenom').value = '';
+  document.getElementById('r-nom').value = '';
+  document.getElementById('r-amount').value = '';
+  document.getElementById('r-sms').value = '';
+  selectedAmount = 0; selectedPayment = '';
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('pay-moov').classList.remove('selected');
+  document.getElementById('pay-yas').classList.remove('selected');
+  document.getElementById('payment-instructions').style.display = 'none';
+  document.getElementById('commission-info').style.display = 'none';
+  setStep(1);
+}
+
+// ===== RETRAIT =====
+function googleSignIn() {
+  // Simulate Google login
+  googleUser = { email: 'client@gmail.com', name: 'Client Google' };
+  document.getElementById('google-status').style.display = 'block';
+  document.getElementById('google-email').textContent = googleUser.email;
+}
+
+function submitRetrait() {
+  const id = document.getElementById('ret-id').value.trim();
+  const am = document.getElementById('ret-amount').value;
+  const op = document.getElementById('ret-op').value;
+  const ph = document.getElementById('ret-phone').value.trim();
+  const nm = document.getElementById('ret-name').value.trim();
+  if (!id || !am || !op || !ph || !nm) {
+    document.getElementById('ret-err').classList.add('show'); return;
+  }
+  if (!googleUser) {
+    alert('⚠️ Veuillez vous connecter avec votre compte Google avant de faire un retrait.');
+    return;
+  }
+  document.getElementById('ret-err').classList.remove('show');
+  alert(`✅ Demande de retrait de ${parseInt(am).toLocaleString('fr')} FCFA soumise !\n\nVotre demande est en cours de traitement. Les fonds seront envoyés sur votre numéro ${ph} dans les 5-30 minutes.`);
+}
+
+// ===== INIT =====
+renderPromos();
+setStep(1);
+</script>
+</body>
+</html>
